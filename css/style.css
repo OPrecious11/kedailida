@@ -4385,32 +4385,11 @@ body.homepage .homepage-embedded-footer {
   transition: none;
 }
 
-.page-loader-logo {
+.page-loader-video {
   display: block;
-  width: clamp(92px, 20vw, 128px);
-  height: auto;
-}
-
-.page-loader-track {
-  display: block;
-  position: relative;
-  width: 88px;
-  height: 2px;
-  overflow: hidden;
-  background: rgba(245, 241, 234, 0.16);
-}
-
-.page-loader-track::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 40%;
-  background: #C5722C;
-  animation: page-loader-progress 1.1s ease-in-out infinite;
-}
-
-.page-loader.loader-hide .page-loader-track::after {
-  animation-play-state: paused;
+  width: clamp(170px, 32vw, 240px);
+  aspect-ratio: 1;
+  object-fit: contain;
 }
 
 .page-loader-label {
@@ -4422,20 +4401,10 @@ body.homepage .homepage-embedded-footer {
   white-space: nowrap;
 }
 
-@keyframes page-loader-progress {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(250%); }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .page-loader,
   .page-loader.loader-hide {
     transition: none;
-  }
-
-  .page-loader-track::after {
-    animation: none;
-    width: 100%;
   }
 }
 

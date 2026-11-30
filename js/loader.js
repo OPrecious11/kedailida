@@ -3,18 +3,25 @@
   loader.className = 'page-loader';
   loader.setAttribute('role', 'status');
   loader.innerHTML = `
-    <img class="page-loader-logo" src="assets/Logo Stamp.png" alt="">
-    <span class="page-loader-track" aria-hidden="true"></span>
+    <video class="page-loader-video" muted playsinline loop preload="auto" poster="assets/Logo Stamp.png" aria-hidden="true"></video>
     <span class="page-loader-label">Loading Kedailida</span>
   `;
   document.body.prepend(loader);
 
+  const video = loader.querySelector('video');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const startedAt = performance.now();
-  const minimumDuration = 350;
+  const minimumDuration = reducedMotion.matches ? 350 : 1400;
   let navigating = false;
   let hideTimer;
   let safetyTimer;
   let navigationTimer;
+
+  function playAnimation() {
+    if (reducedMotion.matches) return;
+    if (!video.getAttribute('src')) video.src = 'assets/loader.mp4';
+    video.play().catch(() => {});
+  }
 
   function hideLoader() {
     clearTimeout(hideTimer);
@@ -23,6 +30,7 @@
     loader.classList.remove('loader-show');
     loader.classList.add('loader-hide');
     loader.setAttribute('aria-hidden', 'true');
+    video.pause();
     navigating = false;
   }
 
@@ -32,6 +40,7 @@
     loader.classList.add('loader-show');
     loader.classList.remove('loader-hide');
     loader.removeAttribute('aria-hidden');
+    playAnimation();
   }
 
   function finishLoading() {
@@ -44,6 +53,7 @@
   if (document.readyState === 'complete') finishLoading();
   else window.addEventListener('load', finishLoading, { once: true });
   safetyTimer = setTimeout(hideLoader, 4000);
+  playAnimation();
 
   document.addEventListener('click', (event) => {
     if (event.defaultPrevented || event.button !== 0 ||
