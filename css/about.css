@@ -1,0 +1,365 @@
+.studio-about {
+  --studio-accent: #ff950a;
+  --studio-gutter: clamp(24px, 8vw, 150px);
+  background: #080706;
+  color: #f7f5f2;
+  font-family: "dunbar-tall", Arial, sans-serif;
+}
+
+.studio-about section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.studio-about h1,
+.studio-about h2,
+.studio-about h3,
+.studio-about p {
+  margin: 0;
+  font-family: inherit;
+  color: inherit;
+}
+
+.studio-about h1,
+.studio-about h2 {
+  font-weight: 800;
+  line-height: .92;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.studio-about p {
+  font-size: clamp(16px, 1.43vw, 24px);
+  line-height: 1.35;
+}
+
+.studio-hero {
+  min-height: clamp(435px, 41vw, 800px);
+  display: grid;
+  place-items: center;
+  padding: 48px var(--studio-gutter) 110px;
+  text-align: center;
+}
+
+.studio-hero-art,
+.studio-hero::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.studio-hero-art {
+  object-fit: cover;
+  object-position: center 24%;
+  z-index: -2;
+}
+
+.studio-hero::after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(8, 7, 6, .40), rgba(8, 7, 6, .45) 50%, #080706 100%);
+}
+
+.studio-hero h1 {
+  font-size: clamp(56px, 8vw, 148px);
+}
+
+.studio-hero h1 span,
+.studio-invitation h2 span {
+  display: block;
+}
+
+.studio-hero h1 span,
+.studio-about p.studio-kicker,
+.studio-process-steps h3 {
+  color: var(--studio-accent);
+}
+
+.studio-hero p {
+  max-width: 45ch;
+  margin: 22px auto 0;
+}
+
+.studio-outline {
+  position: absolute;
+  z-index: -2;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, .20);
+  font-weight: 800;
+  line-height: .86;
+  text-transform: uppercase;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.studio-story {
+  min-height: 76vw;
+  display: grid;
+  grid-template-columns: 54% 46%;
+  align-items: center;
+  padding: 16vw var(--studio-gutter) 9vw;
+  margin-top: -7vw;
+}
+
+.studio-story-outline {
+  left: 3%;
+  top: 4vw;
+  font-size: 13vw;
+  letter-spacing: -.065em;
+  transform: scaleY(1.45);
+  transform-origin: top left;
+}
+
+.studio-story-art {
+  position: absolute;
+  left: 3%;
+  top: 0;
+  width: 57%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+  z-index: -1;
+}
+
+.studio-story::after {
+  content: "";
+  position: absolute;
+  bottom: 1.5vw;
+  left: var(--studio-gutter);
+  width: 35%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--studio-accent), transparent);
+}
+
+.studio-story-copy {
+  grid-column: 2;
+}
+
+.studio-about p.studio-kicker {
+  font-size: max(13px, 1.05vw);
+  font-weight: 700;
+  margin-bottom: .9em;
+}
+
+.studio-story h2 {
+  font-size: clamp(42px, 4.3vw, 80px);
+  margin-bottom: .85em;
+}
+
+.studio-story-copy p + p {
+  margin-top: 1em;
+}
+
+.studio-process {
+  background: linear-gradient(#080706, #1c160f);
+  padding: 0 var(--studio-gutter) clamp(60px, 9vw, 155px);
+}
+
+.studio-about .studio-process {
+  overflow: visible;
+}
+
+.studio-process-lead {
+  min-height: 31vw;
+  position: relative;
+  display: flex;
+  align-items: end;
+  isolation: isolate;
+}
+
+.studio-process h2 {
+  font-size: clamp(49px, 6.45vw, 117px);
+}
+
+.studio-process-art {
+  position: absolute;
+  right: calc(-1 * var(--studio-gutter));
+  bottom: 0;
+  width: 72vw;
+  z-index: -1;
+}
+
+.studio-process-steps {
+  list-style: none;
+  margin: clamp(25px, 4.8vw, 86px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 4vw, 64px);
+}
+
+.studio-process-steps h3 {
+  font-size: clamp(16px, 1.4vw, 24px);
+  margin-bottom: .6em;
+}
+
+.studio-invitation {
+  background: linear-gradient(#1c160f, #110e0b);
+  min-height: 62vw;
+  padding: 0 var(--studio-gutter) 14vw;
+}
+
+.studio-invitation-outline {
+  left: 1%;
+  bottom: 3%;
+  font-size: 14vw;
+  opacity: .48;
+}
+
+.studio-invitation-art {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  width: 74%;
+}
+
+.studio-invitation h2 {
+  font-size: clamp(46px, 8.15vw, 148px);
+  text-wrap: initial;
+}
+.studio-invitation h2 span {
+  font-size: 1.65em;
+}
+.studio-invitation p {
+  max-width: 27ch;
+  margin: 1.55em 0 1.15em;
+}
+.studio-invitation-button {
+  display: inline-block;
+  background: rgba(255, 149, 10, .18);
+  border: 1px solid var(--studio-accent);
+  border-radius: .75em;
+  padding: .95em 2.8em;
+  color: #fff;
+  font: 600 clamp(13px, 1.4vw, 22px)/1.25 var(--font-ui);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.studio-invitation-button:hover {
+  background: rgba(255, 149, 10, .32);
+}
+
+.studio-founder {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.25fr 1fr;
+  gap: clamp(25px, 12vw, 190px);
+  padding: clamp(64px, 9vw, 155px) var(--studio-gutter);
+  background: #0d0b0a;
+}
+.studio-founder img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 1px solid #35261b;
+}
+.studio-founder h2,
+.studio-project h2 {
+  font-size: clamp(43px, 5.7vw, 92px);
+  text-wrap: initial;
+}
+.studio-founder p.studio-kicker {
+  color: var(--rust-bright);
+  font: 700 max(12px, .9vw)/1.25 var(--font-ui);
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+.studio-about p.studio-retained-copy {
+  font: 400 clamp(15px, 1.4vw, 22px)/1.6 var(--font-body);
+  color: #d0c8c0;
+  margin: 1em 0 1.3em;
+  max-width: 44ch;
+}
+.studio-founder-link {
+  color: var(--rust-bright);
+  font: 600 16px/1.5 var(--font-ui);
+  text-underline-offset: .45em;
+}
+.studio-project {
+  background: linear-gradient(90deg, rgba(14, 11, 9, .96), rgba(14, 11, 9, .62)), url("../assets/optimized/abel-illustration-display.webp") center 45% / cover;
+  padding: clamp(65px, 10vw, 155px) var(--studio-gutter);
+}
+
+@media (min-width: 761px) {
+  .studio-process::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -17vw;
+    width: 6.3vw;
+    height: 37vw;
+    background: #f7f5f2;
+    clip-path: polygon(0 0, 100% 100%, 0 100%);
+    pointer-events: none;
+  }
+  .studio-about .studio-process {
+    z-index: 1;
+  }
+}
+
+@media (max-width: 760px) {
+  .studio-hero {
+    min-height: 410px;
+    padding-bottom: 70px;
+  }
+  .studio-hero h1 {
+    font-size: clamp(43px, 10vw, 76px);
+  }
+  .studio-story {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 7vw;
+    padding-bottom: 50px;
+  }
+  .studio-story-art {
+    position: relative;
+    left: -3%;
+    width: min(100%, 490px);
+    height: auto;
+    align-self: center;
+  }
+  .studio-story-outline {
+    top: 7%;
+  }
+  .studio-story-copy {
+    margin-top: 18px;
+  }
+  .studio-process-lead {
+    flex-direction: column;
+    align-items: start;
+    gap: 20px;
+  }
+  .studio-process-art {
+    position: relative;
+    right: auto;
+    width: calc(100% + var(--studio-gutter));
+    align-self: start;
+  }
+  .studio-process-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .studio-invitation {
+    display: flex;
+    flex-direction: column-reverse;
+    padding-bottom: 0;
+  }
+  .studio-invitation h2 span {
+    font-size: 1.42em;
+  }
+  .studio-invitation-art {
+    position: relative;
+    right: auto;
+    width: calc(100% + var(--studio-gutter));
+    margin-top: 24px;
+  }
+  .studio-founder {
+    grid-template-columns: 1fr;
+  }
+  .studio-founder img {
+    max-width: 460px;
+  }
+}
