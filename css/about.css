@@ -256,8 +256,7 @@
   object-fit: cover;
   border: 1px solid #35261b;
 }
-.studio-founder h2,
-.studio-project h2 {
+.studio-founder h2 {
   font-size: clamp(43px, 5.7vw, 92px);
   text-wrap: initial;
 }
@@ -278,11 +277,6 @@
   font: 600 16px/1.5 var(--font-ui);
   text-underline-offset: .45em;
 }
-.studio-project {
-  background: linear-gradient(90deg, rgba(14, 11, 9, .96), rgba(14, 11, 9, .62)), url("../assets/optimized/abel-illustration-display.webp") center 45% / cover;
-  padding: clamp(65px, 10vw, 155px) var(--studio-gutter);
-}
-
 @media (min-width: 761px) {
   .studio-process::after {
     content: "";
