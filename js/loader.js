@@ -1,68 +1,147 @@
 (function () {
+  const stamp = 'assets/Logo Stamp.png';
+  const animation = 'assets/loader-swirl.mp4';
+  const handoffKey = 'kedailida-loader-destination';
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const loader = document.createElement('div');
   loader.className = 'page-loader';
   loader.setAttribute('role', 'status');
   loader.innerHTML = `
-    <img class="page-loader-video" src="assets/Logo Stamp.png" alt="" aria-hidden="true">
+    <video class="page-loader-video" muted playsinline preload="auto" poster="${stamp}" aria-hidden="true"></video>
     <span class="page-loader-label">Loading Kedailida</span>
   `;
   document.body.prepend(loader);
 
-  const artwork = loader.querySelector('.page-loader-video');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const startedAt = performance.now();
-  const minimumDuration = reducedMotion.matches ? 350 : 1400;
+  const video = loader.querySelector('video');
+  let activeTransition;
   let navigating = false;
-  let hideTimer;
-  let safetyTimer;
-  let navigationTimer;
+  const pageReady = document.readyState === 'complete'
+    ? Promise.resolve()
+    : new Promise(resolve => window.addEventListener('load', resolve, { once: true }));
 
-  if (!reducedMotion.matches) {
-    const animation = new Image();
-    animation.className = artwork.className;
-    animation.alt = '';
-    animation.setAttribute('aria-hidden', 'true');
-    animation.fetchPriority = 'high';
-    animation.addEventListener('load', () => {
-      if (!reducedMotion.matches) artwork.replaceWith(animation);
-    }, { once: true });
-    reducedMotion.addEventListener('change', (event) => {
-      if (event.matches) animation.replaceWith(artwork);
-      else if (animation.naturalWidth) artwork.replaceWith(animation);
-    });
-    animation.src = 'assets/loader.webp';
+  function pageAddress(url) {
+    return url.origin + url.pathname + url.search;
   }
 
-  function hideLoader() {
-    clearTimeout(hideTimer);
-    clearTimeout(safetyTimer);
-    clearTimeout(navigationTimer);
-    loader.classList.remove('loader-show');
-    loader.classList.add('loader-hide');
-    loader.setAttribute('aria-hidden', 'true');
+  function consumeHandoff() {
+    try {
+      const handoff = JSON.parse(sessionStorage.getItem(handoffKey));
+      sessionStorage.removeItem(handoffKey);
+      return handoff?.url === pageAddress(location) && Date.now() - handoff.time < 60000;
+    } catch {
+      return false;
+    }
+  }
+
+  function setVisible(visible) {
+    loader.classList.toggle('loader-show', visible);
+    loader.classList.toggle('loader-hide', !visible);
+    if (visible) loader.removeAttribute('aria-hidden');
+    else loader.setAttribute('aria-hidden', 'true');
+  }
+
+  function wait(ms, signal) {
+    return new Promise(resolve => {
+      if (signal.aborted) return resolve();
+      const timer = setTimeout(finish, ms);
+      function finish() {
+        clearTimeout(timer);
+        signal.removeEventListener('abort', finish);
+        resolve();
+      }
+      signal.addEventListener('abort', finish, { once: true });
+    });
+  }
+
+  function playCycle(signal) {
+    return new Promise(resolve => {
+      let stallTimer;
+      let settled = false;
+      function finish(played) {
+        settled = true;
+        clearTimeout(stallTimer);
+        video.removeEventListener('timeupdate', watchPlayback);
+        video.removeEventListener('ended', ended);
+        video.removeEventListener('error', failed);
+        signal.removeEventListener('abort', failed);
+        resolve(played);
+      }
+      function ended() { finish(true); }
+      function failed() {
+        if (settled) return;
+        finish(false);
+        video.removeAttribute('src');
+        video.load();
+      }
+      function watchPlayback() {
+        clearTimeout(stallTimer);
+        stallTimer = setTimeout(failed, 6000);
+      }
+
+      video.addEventListener('timeupdate', watchPlayback);
+      video.addEventListener('ended', ended);
+      video.addEventListener('error', failed);
+      signal.addEventListener('abort', failed, { once: true });
+      if (!video.getAttribute('src')) video.src = animation;
+      else video.currentTime = 0;
+      watchPlayback();
+      video.play().catch(failed);
+    });
+  }
+
+  async function showUntilReady(readiness, signal, arrivingFromTransition) {
+    let ready = false;
+    readiness.then(() => { ready = true; });
+    if (arrivingFromTransition) {
+      // A fast destination can reveal immediately after the outgoing cycle.
+      await Promise.race([readiness, wait(350, signal)]);
+      if (ready || signal.aborted) return;
+    }
+
+    while (!signal.aborted && !reducedMotion.matches) {
+      if (!await playCycle(signal) || ready) break;
+    }
+    if (!signal.aborted) {
+      await Promise.all([readiness, reducedMotion.matches ? wait(350, signal) : undefined]);
+    }
+  }
+
+  async function loadDestination(destination, signal) {
+    // Warm the document while the animation plays. Use normal navigation to
+    // preserve the browser's history, page scripts and error handling.
+    while (!signal.aborted) {
+      const request = new AbortController();
+      const cancel = () => request.abort();
+      signal.addEventListener('abort', cancel, { once: true });
+      const timeout = setTimeout(cancel, 15000);
+      try {
+        const response = await fetch(destination.href, { signal: request.signal });
+        await response.arrayBuffer();
+        return;
+      } catch {
+        // Retry temporary connection failures until the visitor cancels.
+      } finally {
+        clearTimeout(timeout);
+        signal.removeEventListener('abort', cancel);
+      }
+      await wait(900, signal);
+    }
+  }
+
+  function stopTransition() {
+    activeTransition?.abort();
+    video.pause();
+    setVisible(false);
     navigating = false;
   }
 
-  function showLoader() {
-    clearTimeout(hideTimer);
-    clearTimeout(safetyTimer);
-    loader.classList.add('loader-show');
-    loader.classList.remove('loader-hide');
-    loader.removeAttribute('aria-hidden');
-  }
+  activeTransition = new AbortController();
+  const initial = activeTransition;
+  showUntilReady(pageReady, initial.signal, consumeHandoff()).then(() => {
+    if (!initial.signal.aborted) stopTransition();
+  });
 
-  function finishLoading() {
-    if (navigating) return;
-    clearTimeout(hideTimer);
-    hideTimer = setTimeout(hideLoader, Math.max(0, minimumDuration - (performance.now() - startedAt)));
-  }
-
-  // Give the destination time to paint, but never let a slow asset trap visitors.
-  if (document.readyState === 'complete') finishLoading();
-  else window.addEventListener('load', finishLoading, { once: true });
-  safetyTimer = setTimeout(hideLoader, 4000);
-
-  document.addEventListener('click', (event) => {
+  document.addEventListener('click', async (event) => {
     if (event.defaultPrevented || event.button !== 0 ||
         event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
 
@@ -78,21 +157,33 @@
         !['http:', 'https:'].includes(destination.protocol)) return;
     if (!/\/$|\.html?$/i.test(destination.pathname) &&
         destination.pathname.split('/').pop().includes('.')) return;
-    if (destination.pathname === location.pathname &&
-        destination.search === location.search && destination.hash) return;
+    if (pageAddress(destination) === pageAddress(location) && destination.hash) return;
 
     event.preventDefault();
     if (navigating) return;
     navigating = true;
-    showLoader();
+    activeTransition.abort();
+    video.pause();
+    activeTransition = new AbortController();
+    const { signal } = activeTransition;
+    setVisible(true);
 
-    // Let the outgoing overlay paint before starting the next page request.
-    navigationTimer = setTimeout(() => location.assign(destination.href), 120);
-    safetyTimer = setTimeout(hideLoader, 10000);
+    await showUntilReady(loadDestination(destination, signal), signal, false);
+    if (signal.aborted) return;
+    try {
+      sessionStorage.setItem(handoffKey, JSON.stringify({
+        url: pageAddress(destination), time: Date.now()
+      }));
+    } catch {
+      // The destination can still use its own loading animation.
+    }
+    location.assign(destination.href);
   });
 
-  // Browsers may restore a cached page with its outgoing overlay still visible.
-  window.addEventListener('pageshow', (event) => {
-    if (event.persisted) hideLoader();
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && navigating) stopTransition();
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) stopTransition();
   });
 })();

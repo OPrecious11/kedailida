@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="https://use.typekit.net/fck6gob.css">
 
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/contact.css">
 </head>
 <body>
   <script src="js/loader.js"></script>
@@ -29,7 +30,7 @@
           <li><a href="portfolio.html">Portfolio</a></li>
           <li><a href="services.html">Services</a></li>
           <li><a href="about.html">About</a></li>
-          <li><a href="contact.html" class="active">Contact</a></li>
+          <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
           <li><a href="careers.html">Jobs</a></li>
         </ul>
       </nav>
@@ -42,55 +43,52 @@
 
   <div class="page-scroll">
 
-    <section class="contact-page-hero">
-      <span class="about-tag">Let's Talk</span>
-      <h1>Get in Touch</h1>
-      <p>Have a question, a partnership idea, or just want to say hello? We'd love to hear from you.</p>
-    </section>
+    <main class="contact-studio">
+      <section class="contact-studio-intro" aria-labelledby="contact-title">
+        <p class="contact-studio-kicker">Contact the studio</p>
+        <h1 id="contact-title">Let’s talk <span>story.</span></h1>
+        <p>Have a question, a partnership idea, or a world you’d like to bring to life? We’d love to hear from you.</p>
 
-    <section class="contact-split">
-      <div class="contact-info-glass">
-        <h4>Studio Info</h4>
-        <div class="contact-info-row">
-          <span class="contact-info-label">Email</span>
-          <a href="mailto:info@kedailida.com">info@kedailida.com</a>
-        </div>
-        <div class="contact-info-row">
-          <span class="contact-info-label">Careers</span>
-          <a href="mailto:info@kedailida.com">info@kedailida.com</a>
-        </div>
-        <div class="contact-info-row">
-          <span class="contact-info-label">Location</span>
-          <span>Remote-first studio</span>
-        </div>
-        <div class="contact-social-links">
-          <a href="#" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle></svg>
-          </a>
-          <a href="#" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V23h-4V8zM8.5 8h3.8v2.05h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V23h-4v-6.9c0-1.65-.03-3.77-2.3-3.77-2.3 0-2.66 1.8-2.66 3.65V23h-4V8z"></path></svg>
-          </a>
-        </div>
-        <p class="contact-note">Looking to commission a project instead? <a href="start-project.html">Start a Project →</a></p>
-      </div>
+        <ul class="contact-studio-routes">
+          <li><a href="mailto:info@kedailida.com"><strong>Email the studio</strong><span>info@kedailida.com</span></a></li>
+          <li><a href="start-project.html"><strong>Commission artwork</strong><span>Start a project</span></a></li>
+          <li><a href="careers.html"><strong>Join the studio</strong><span>View careers</span></a></li>
+        </ul>
+      </section>
 
-      <form class="contact-message-glass" id="contactMessageForm" action="https://formspree.io/f/xwlkkvap" method="POST">
-        <div class="field">
-          <label for="name">Name</label>
-          <input type="text" name="name" id="name" placeholder="Your name" required>
-        </div>
-        <div class="field">
-          <label for="email">Email</label>
-          <input type="email" name="email" id="email" placeholder="you@email.com" required>
-        </div>
-        <div class="field">
-          <label for="message">Message</label>
-          <textarea name="message" id="message" placeholder="How can we help?" required></textarea>
-        </div>
-        <button type="submit" class="submit-btn" id="contactSubmitBtn">Send Message</button>
-        <p class="form-status" id="contactFormStatus"></p>
-      </form>
-    </section>
+      <section class="contact-studio-message" aria-labelledby="contact-form-title">
+        <h2 id="contact-form-title">Send us a note</h2>
+        <p>Tell us what you’d like to discuss and where we can reach you.</p>
+
+        <form id="contactMessageForm" action="https://formspree.io/f/xwlkkvap" method="POST">
+          <div class="contact-studio-fields">
+            <div class="field">
+              <label for="name">Name</label>
+              <input type="text" name="name" id="name" autocomplete="name" placeholder="Your name" required>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" name="email" id="email" autocomplete="email" placeholder="you@example.com" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="topic">What’s it about?</label>
+            <select name="topic" id="topic">
+              <option>General enquiry</option>
+              <option>Partnership</option>
+              <option>Press</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea name="message" id="message" rows="4" placeholder="How can we help?" required></textarea>
+          </div>
+          <button type="submit" class="submit-btn" id="contactSubmitBtn">Send Message</button>
+          <p class="form-status" id="contactFormStatus" role="status"></p>
+        </form>
+      </section>
+    </main>
 
     <footer class="site-footer-dark">
       <div class="container footer-dark-top">

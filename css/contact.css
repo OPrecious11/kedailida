@@ -1,0 +1,193 @@
+.contact-studio {
+  --contact-gutter: max(6vw, 24px);
+  --contact-accent: #efa76a;
+  --contact-copy: #cfc0b3;
+  --contact-border: #806353;
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  min-height: 740px;
+  color: var(--bg-cream);
+}
+
+.contact-studio-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(210px, 17.5vw, 310px) var(--contact-gutter) 55px;
+  background: linear-gradient(180deg, #15100d30, #15100d70 24%, #15100dea 58%, #15100d 90%),
+    #15100d url("../assets/optimized/new-keyframe-display.webp") 64% 24% / cover;
+}
+
+.contact-studio :is(h1, h2) {
+  margin: 0 0 20px;
+  color: inherit;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+
+.contact-studio h1 {
+  font-size: clamp(56px, 6.5vw, 105px);
+}
+
+.contact-studio h1 span {
+  display: block;
+  color: var(--contact-accent);
+}
+
+.contact-studio h2 {
+  font-size: clamp(40px, 4.25vw, 64px);
+}
+
+.contact-studio :is(.contact-studio-intro, .contact-studio-message) > p {
+  max-width: 44ch;
+  color: var(--contact-copy);
+  font: 400 1rem / 1.55 var(--font-body);
+}
+
+.contact-studio .contact-studio-intro > .contact-studio-kicker {
+  margin-bottom: 10px;
+  color: var(--contact-accent);
+  font: 700 .75rem / 1.4 var(--font-ui);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.contact-studio-routes {
+  width: 100%;
+  max-width: 420px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  font: 400 1rem / 1.4 var(--font-ui);
+}
+
+.contact-studio-routes a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 0;
+  border-top: 1px solid #8d756470;
+  color: inherit;
+}
+
+.contact-studio-routes a:hover span {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.contact-studio-routes span {
+  color: var(--contact-accent);
+  text-align: right;
+}
+
+.contact-studio-message {
+  display: grid;
+  align-content: center;
+  padding: 66px var(--contact-gutter);
+  background: #1b1511;
+}
+
+.contact-studio-message > p {
+  margin-bottom: 28px;
+}
+
+.contact-studio-message form {
+  display: grid;
+  gap: 16px;
+  color-scheme: dark;
+}
+
+.contact-studio-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.contact-studio-message .field {
+  margin: 0;
+}
+
+.contact-studio-message .field label {
+  margin-bottom: 7px;
+  color: var(--bg-cream);
+  font: 600 .9375rem / 1.4 var(--font-ui);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.contact-studio-message .field :is(input, select, textarea) {
+  min-height: 46px;
+  padding: 12px;
+  border: 1px solid var(--contact-border);
+  border-radius: 0;
+  background: #15110e;
+  color: var(--bg-cream);
+  font: 400 1rem / 1.4 var(--font-ui);
+}
+
+.contact-studio-message .field :is(input, textarea)::placeholder {
+  color: #b7a99d;
+}
+
+.contact-studio-message .field textarea {
+  min-height: 112px;
+}
+
+.contact-studio-message .submit-btn {
+  justify-self: start;
+  width: auto;
+  min-height: 46px;
+  margin: 0;
+  padding: 14px 25px;
+  border-radius: 0;
+  background: var(--contact-accent);
+  color: #241208;
+  font-weight: 700;
+}
+
+.contact-studio-message .submit-btn:hover:not(:disabled) {
+  background: #ffc190;
+}
+
+.contact-studio :focus-visible {
+  outline: 2px solid var(--contact-accent);
+  outline-offset: 3px;
+}
+
+.contact-studio-message .form-status {
+  margin: 0;
+}
+
+.contact-studio-message .form-status:empty {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .contact-studio {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .contact-studio-intro {
+    padding-top: 205px;
+    background-position: 43% 24%;
+  }
+
+  .contact-studio-message {
+    padding-block: 52px;
+  }
+}
+
+@media (max-width: 430px) {
+  .contact-studio-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .contact-studio-routes {
+    font-size: .875rem;
+  }
+}
