@@ -104,12 +104,12 @@
 }
 
 .studio-story-outline {
-  left: 3%;
+  inset-inline: 1%;
   top: 4vw;
-  font-size: 13vw;
-  letter-spacing: -.065em;
-  transform: scaleY(1.45);
-  transform-origin: top left;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11vw;
+  opacity: .48;
 }
 
 .studio-story-art {
