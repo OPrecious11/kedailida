@@ -1,12 +1,13 @@
 .contact-studio {
+  --contact-ink: #f7f5f2;
   --contact-gutter: max(6vw, 24px);
-  --contact-accent: #efa76a;
-  --contact-copy: #cfc0b3;
-  --contact-border: #806353;
+  --contact-accent: #ff950a;
+  --contact-copy: #d0c8c0;
+  --contact-border: #756452;
   display: grid;
   grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
   min-height: 740px;
-  color: var(--bg-cream);
+  color: var(--contact-ink);
 }
 
 .contact-studio-intro {
@@ -14,8 +15,8 @@
   flex-direction: column;
   justify-content: flex-end;
   padding: clamp(210px, 17.5vw, 310px) var(--contact-gutter) 55px;
-  background: linear-gradient(180deg, #15100d30, #15100d70 24%, #15100dea 58%, #15100d 90%),
-    #15100d url("../assets/optimized/new-keyframe-display.webp") 64% 24% / cover;
+  background: linear-gradient(180deg, #08070630, #08070670 24%, #080706ea 58%, #080706 90%),
+    #080706 url("../assets/optimized/new-keyframe-display.webp") 64% 24% / cover;
 }
 
 .contact-studio :is(h1, h2) {
@@ -69,7 +70,7 @@
   align-items: center;
   gap: 12px;
   padding: 15px 0;
-  border-top: 1px solid #8d756470;
+  border-top: 1px solid #756452;
   color: inherit;
 }
 
@@ -87,7 +88,7 @@
   display: grid;
   align-content: center;
   padding: 66px var(--contact-gutter);
-  background: #1b1511;
+  background: #0d0b0a;
 }
 
 .contact-studio-message > p {
@@ -112,7 +113,7 @@
 
 .contact-studio-message .field label {
   margin-bottom: 7px;
-  color: var(--bg-cream);
+  color: var(--contact-ink);
   font: 600 .9375rem / 1.4 var(--font-ui);
   letter-spacing: normal;
   text-transform: none;
@@ -123,13 +124,13 @@
   padding: 12px;
   border: 1px solid var(--contact-border);
   border-radius: 0;
-  background: #15110e;
-  color: var(--bg-cream);
+  background: #110e0b;
+  color: var(--contact-ink);
   font: 400 1rem / 1.4 var(--font-ui);
 }
 
 .contact-studio-message .field :is(input, textarea)::placeholder {
-  color: #b7a99d;
+  color: #b8aea4;
 }
 
 .contact-studio-message .field textarea {
@@ -144,12 +145,12 @@
   padding: 14px 25px;
   border-radius: 0;
   background: var(--contact-accent);
-  color: #241208;
+  color: #080706;
   font-weight: 700;
 }
 
 .contact-studio-message .submit-btn:hover:not(:disabled) {
-  background: #ffc190;
+  background: #ffac42;
 }
 
 .contact-studio :focus-visible {
