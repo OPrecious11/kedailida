@@ -1,18 +1,31 @@
 (function () {
   const stamp = 'assets/Logo Stamp.png';
-  const animation = 'assets/loader-swirl.mp4';
+  const animation = 'assets/loader-swirl-transparent.webp';
   const handoffKey = 'kedailida-loader-destination';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const loader = document.createElement('div');
   loader.className = 'page-loader';
   loader.setAttribute('role', 'status');
   loader.innerHTML = `
-    <video class="page-loader-video" muted playsinline preload="auto" poster="${stamp}" aria-hidden="true"></video>
+    <img class="page-loader-video" src="${stamp}" alt="" aria-hidden="true">
+    <div class="page-loader-video" aria-hidden="true" style="display:none"></div>
     <span class="page-loader-label">Loading Kedailida</span>
   `;
   document.body.prepend(loader);
 
-  const video = loader.querySelector('video');
+  const poster = loader.querySelector('img');
+  const artwork = loader.querySelector('div');
+  const columns = 8;
+  const rows = 11;
+  const frameDuration = 20;
+  const frames = Array.from({ length: columns * rows }, (_, index) => ({
+    backgroundPosition: `${(index % columns) / (columns - 1) * 100}% ${Math.floor(index / columns) / (rows - 1) * 100}%`,
+    offset: index / (columns * rows),
+    easing: 'steps(1, end)'
+  }));
+  frames.push({ ...frames[frames.length - 1], offset: 1 });
+  artwork.style.backgroundSize = `${columns * 100}% ${rows * 100}%`;
+  let spriteReady;
   let activeTransition;
   let navigating = false;
   const pageReady = document.readyState === 'complete'
@@ -53,40 +66,61 @@
     });
   }
 
-  function playCycle(signal) {
-    return new Promise(resolve => {
-      let stallTimer;
-      let settled = false;
-      function finish(played) {
-        settled = true;
-        clearTimeout(stallTimer);
-        video.removeEventListener('timeupdate', watchPlayback);
-        video.removeEventListener('ended', ended);
-        video.removeEventListener('error', failed);
-        signal.removeEventListener('abort', failed);
-        resolve(played);
-      }
-      function ended() { finish(true); }
-      function failed() {
-        if (settled) return;
-        finish(false);
-        video.removeAttribute('src');
-        video.load();
-      }
-      function watchPlayback() {
-        clearTimeout(stallTimer);
-        stallTimer = setTimeout(failed, 6000);
-      }
+  function restorePoster() {
+    artwork.style.display = 'none';
+    poster.style.display = '';
+  }
 
-      video.addEventListener('timeupdate', watchPlayback);
-      video.addEventListener('ended', ended);
-      video.addEventListener('error', failed);
-      signal.addEventListener('abort', failed, { once: true });
-      if (!video.getAttribute('src')) video.src = animation;
-      else video.currentTime = 0;
-      watchPlayback();
-      video.play().catch(failed);
+  async function playCycle(signal) {
+    if (!spriteReady) {
+      const sprite = new Image();
+      sprite.src = animation;
+      spriteReady = sprite.decode().then(
+        () => true,
+        () => {
+          spriteReady = undefined;
+          return false;
+        }
+      );
+    }
+    const preparation = new AbortController();
+    const cancelPreparation = () => preparation.abort();
+    signal.addEventListener('abort', cancelPreparation, { once: true });
+    const loaded = await Promise.race([
+      spriteReady,
+      wait(6000, preparation.signal).then(() => false)
+    ]);
+    preparation.abort();
+    signal.removeEventListener('abort', cancelPreparation);
+    if (!loaded || signal.aborted || reducedMotion.matches) return false;
+
+    artwork.style.backgroundImage = `url("${animation}")`;
+    artwork.style.display = 'block';
+    poster.style.display = 'none';
+    const playback = artwork.animate(frames, {
+      duration: columns * rows * frameDuration,
+      fill: 'forwards'
     });
+    const cancel = () => {
+      restorePoster();
+      playback.cancel();
+    };
+    const motionChanged = () => {
+      if (reducedMotion.matches) cancel();
+    };
+    signal.addEventListener('abort', cancel, { once: true });
+    reducedMotion.addEventListener('change', motionChanged);
+    try {
+      await playback.finished;
+      artwork.style.backgroundPosition = frames[frames.length - 1].backgroundPosition;
+      return true;
+    } catch {
+      return false;
+    } finally {
+      signal.removeEventListener('abort', cancel);
+      reducedMotion.removeEventListener('change', motionChanged);
+      playback.cancel();
+    }
   }
 
   async function showUntilReady(readiness, signal, arrivingFromTransition) {
@@ -130,7 +164,7 @@
 
   function stopTransition() {
     activeTransition?.abort();
-    video.pause();
+    restorePoster();
     setVisible(false);
     navigating = false;
   }
@@ -163,7 +197,7 @@
     if (navigating) return;
     navigating = true;
     activeTransition.abort();
-    video.pause();
+    restorePoster();
     activeTransition = new AbortController();
     const { signal } = activeTransition;
     setVisible(true);
