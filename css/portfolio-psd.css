@@ -1,0 +1,290 @@
+.portfolio-landing {
+  --portfolio-display: 'dunbar-tall', var(--font-ui);
+  --portfolio-ground: #0b0b0b;
+  --portfolio-accent: #ff950a;
+  --portfolio-filter-accent: #f3b476;
+}
+
+.portfolio-landing .page-scroll {
+  background: var(--portfolio-ground);
+}
+
+.portfolio-psd-hero {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 2936 / 1455;
+  overflow: hidden;
+  border-bottom: max(2px, .3vw) solid var(--portfolio-accent);
+}
+
+.portfolio-psd-hero img {
+  position: absolute;
+  display: block;
+  height: auto;
+}
+
+.psd-scene { inset: 0; width: 100%; }
+.psd-outlines { left: 36.89%; top: 10.11%; width: 58.17%; }
+.psd-our { left: 14.99%; top: 53.53%; width: 21.29%; }
+.psd-lettering { left: 7.94%; top: 63.50%; width: 72.65%; }
+.psd-character { left: 64.07%; top: 14.13%; width: 30.93%; }
+
+.psd-assistive {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.portfolio-psd-projects {
+  display: grid;
+  gap: 1.28vw;
+  padding: 4.6vw 2.5vw 3.1vw 4.5vw;
+  background: var(--portfolio-ground);
+}
+
+.psd-project {
+  position: relative;
+  margin: 0;
+}
+
+.psd-project > img {
+  display: block;
+  width: 100%;
+}
+
+.psd-project-studio { width: 69.4%; }
+.psd-project-commission { width: 61.05%; justify-self: end; }
+
+.psd-project-button {
+  position: absolute;
+  width: 16.1%;
+  height: 20%;
+  color: transparent;
+  background: none;
+  border: 0;
+}
+
+.psd-project-studio .psd-project-button { left: 77.7%; top: 71.6%; }
+.psd-project-commission .psd-project-button { left: 7.2%; top: 68%; }
+
+.portfolio-landing .portfolio-psd-gallery {
+  width: auto;
+  max-width: none;
+  min-height: 0;
+  margin: 0 0 0 2.69%;
+  padding: 3.6vw 2.7vw 5.5vw 0;
+  background: var(--portfolio-ground);
+  color: #fff;
+}
+
+.portfolio-psd-gallery::before {
+  content: "";
+  display: block;
+  position: relative;
+  width: 102.78%;
+  height: max(3px, .76vw);
+  margin: -3.6vw 0 3.6vw;
+  background: linear-gradient(90deg, #261907, var(--portfolio-accent) 52%);
+}
+
+.psd-featured-title {
+  display: block;
+  width: 56.62%;
+  margin-left: 1.84%;
+}
+
+.psd-gallery-content {
+  padding: 1.25vw 1.47vw 2.2vw;
+  background: #140e0a;
+}
+
+.portfolio-psd-gallery .gallery-filters {
+  width: auto;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: .6vw;
+  margin: 0 0 1.85vw;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.portfolio-psd-gallery .gallery-filter-btn,
+.psd-browse {
+  border: 1px solid #674f40;
+  border-radius: 0;
+  padding: .65em 1.05em;
+  background: transparent;
+  color: #f7f5f2;
+  font: 500 clamp(12px, 1vw, 17px)/1.4 var(--font-ui);
+  cursor: pointer;
+}
+
+.portfolio-psd-gallery .gallery-filter-btn.active {
+  background: var(--portfolio-filter-accent);
+  border-color: var(--portfolio-filter-accent);
+  color: #17120f;
+}
+
+.portfolio-psd-gallery .gallery-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.2vw 1.72vw;
+}
+
+.portfolio-psd-gallery .gallery-item {
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid #674f40;
+  border-radius: 0;
+  padding: 0;
+  background: none;
+}
+
+.portfolio-psd-gallery .gallery-item img {
+  aspect-ratio: 4 / 3;
+}
+
+.portfolio-psd-gallery .gallery-item:hover,
+.portfolio-psd-gallery .gallery-item:hover img {
+  transform: none;
+  box-shadow: none;
+}
+
+.portfolio-psd-gallery .gallery-item-caption {
+  display: block;
+  position: static;
+  padding: .9vw 0 1vw;
+  background: none;
+}
+
+.portfolio-psd-gallery .gallery-item-caption span {
+  color: var(--portfolio-filter-accent);
+  font-size: clamp(10px, .93vw, 16px);
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+
+.gallery-item-caption strong {
+  display: block;
+  font: 700 clamp(16px, 2vw, 32px)/1.15 var(--portfolio-display);
+}
+
+.portfolio-landing :focus-visible {
+  outline: 2px solid var(--portfolio-accent);
+  outline-offset: 2px;
+}
+
+.psd-browse {
+  margin-top: 1.7vw;
+}
+
+@media (max-width: 600px) {
+  .portfolio-psd-projects { gap: 12px; padding: 24px 16px; }
+  .psd-project-studio, .psd-project-commission { width: 100%; }
+  .portfolio-landing .portfolio-psd-gallery { padding-bottom: 32px; }
+  .psd-featured-title { width: 83%; }
+  .psd-gallery-content { padding: 12px 8px 18px; }
+  .portfolio-psd-gallery .gallery-filters { gap: 6px; margin-bottom: 14px; }
+  .portfolio-psd-gallery .gallery-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .portfolio-psd-gallery .gallery-item-caption { padding: 8px 0 10px; }
+  .psd-browse { margin-top: 14px; }
+}
+
+.psd-project-button {
+  display: block;
+}
+
+.psd-project-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transition: background-color .2s ease;
+}
+
+.psd-project-button:hover::after {
+  background: rgb(255 149 10 / .2);
+}
+
+.portfolio-collection {
+  min-height: 100%;
+  background: #000;
+  color: #fff;
+}
+
+.collection-hero {
+  display: block;
+  width: 100%;
+}
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 2.1vw 3.3vw 4vw;
+  gap: 1vw;
+}
+
+.collection-grid figure {
+  margin: 0;
+}
+
+.collection-grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.collection-grid figcaption {
+  padding: .65em 0 0;
+  font: 700 clamp(14px, 1.23vw, 24px)/1.25 var(--portfolio-display);
+  text-align: center;
+}
+
+.collection-empty {
+  padding: 8.75vw 20px 12vw;
+  text-align: center;
+}
+
+.collection-empty h2 {
+  margin: 0;
+  color: inherit;
+  font: 800 clamp(30px, 4.75vw, 90px)/1.02 var(--portfolio-display);
+  letter-spacing: -.045em;
+}
+
+.collection-cta {
+  display: inline-block;
+  margin-top: clamp(24px, 4.5vw, 72px);
+  padding: .95em clamp(26px, 4.5vw, 96px);
+  border: 1px solid #795114;
+  border-radius: 999px;
+  background: #392605;
+  color: #fff;
+  font: 500 clamp(13px, 1.6vw, 25px)/1.3 var(--font-ui);
+  text-transform: uppercase;
+}
+
+.collection-cta:hover {
+  background: #563808;
+}
+
+@media (max-width: 700px) {
+  .collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 20px 16px 32px;
+    gap: 20px 10px;
+  }
+
+  .collection-empty {
+    padding-block: 48px 60px;
+  }
+
+  .psd-project-button::after {
+    inset: -10px -12px;
+  }
+}
