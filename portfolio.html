@@ -53,15 +53,27 @@
       </section>
 
       <section class="portfolio-psd-projects" aria-label="Project collections">
-        <article class="psd-project psd-project-studio">
-          <img src="assets/optimized/portfolio-psd-studio.webp" alt="">
-          <h2 class="psd-assistive">In-Studio Projects</h2>
-          <a class="psd-project-button" href="in-studio-projects.html" aria-label="View In-Studio Projects">View Here</a>
+        <article class="psd-project psd-project-studio" id="in-studio">
+          <div class="psd-project-visual">
+            <img class="psd-project-art" src="assets/optimized/portfolio-psd-studio.webp" alt="">
+            <img class="psd-project-title" src="assets/optimized/portfolio-psd-studio-title.webp" alt="">
+          </div>
+          <div class="psd-project-copy">
+            <h2 class="psd-assistive">In-Studio Projects</h2>
+            <p>Original stories, characters, and worlds created in-house by the Kedailida team.</p>
+            <a class="psd-project-button" href="in-studio-projects.html" aria-label="View In-Studio Projects">View projects</a>
+          </div>
         </article>
-        <article class="psd-project psd-project-commission">
-          <img src="assets/optimized/portfolio-psd-commission.webp" alt="">
-          <h2 class="psd-assistive">Commissioned Projects</h2>
-          <a class="psd-project-button" href="commissioned-projects.html" aria-label="View Commissioned Projects">View Here</a>
+        <article class="psd-project psd-project-commission" id="commissioned">
+          <div class="psd-project-visual">
+            <img class="psd-project-art" src="assets/optimized/portfolio-psd-commission.webp" alt="">
+            <img class="psd-project-title" src="assets/optimized/portfolio-psd-commission-title.webp" alt="">
+          </div>
+          <div class="psd-project-copy">
+            <h2 class="psd-assistive">Commissioned Projects</h2>
+            <p>Work created for clients and examples of the concept art, illustration, and visual development you can commission from us.</p>
+            <a class="psd-project-button" href="commissioned-projects.html" aria-label="View Commissioned Projects">View projects</a>
+          </div>
         </article>
       </section>
 
@@ -76,7 +88,10 @@
             <button type="button" class="gallery-filter-btn" data-filter="promotional" aria-pressed="false">Promotional Art</button>
           </div>
           <div class="gallery-grid" id="galleryGrid"></div>
-          <button type="button" id="showAllWorks" class="psd-browse" aria-controls="galleryGrid" aria-expanded="false">View all work</button>
+          <div class="psd-gallery-actions">
+            <button type="button" id="showAllWorks" class="psd-browse" aria-controls="galleryGrid" aria-expanded="false">View all work</button>
+            <button type="button" id="toggleGalleryMotion" class="psd-browse psd-motion" aria-controls="galleryGrid">Pause scroll</button>
+          </div>
         </div>
       </section>
     </main>

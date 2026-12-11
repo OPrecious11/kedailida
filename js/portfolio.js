@@ -24,6 +24,9 @@ const portfolioData = [
 const grid = document.getElementById('galleryGrid');
 const filterBtns = document.querySelectorAll('.gallery-filter-btn');
 const showAllWorks = document.getElementById('showAllWorks');
+const toggleGalleryMotion = document.getElementById('toggleGalleryMotion');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const canHover = window.matchMedia('(any-hover: hover)');
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightboxImg');
 const lightboxTag = document.getElementById('lightboxTag');
@@ -37,20 +40,24 @@ let activeFilter = 'all';
 let expanded = false;
 let previousFocus;
 
-function renderGrid() {
-  grid.innerHTML = portfolioData.map((item, i) => `
-    <button type="button" class="gallery-item" data-category="${item.category}" data-index="${i}">
-      <img src="${item.thumbnail}" alt="" loading="lazy" decoding="async">
+let scrollPaused = false;
+let galleryVisible = false;
+let touchingGallery = false;
+let resumeAfter = 0;
+let previousFrame;
+let fractionalScroll = 0;
+
+function renderCard(index, copy = false) {
+  const item = portfolioData[index];
+  return `
+    <button type="button" class="gallery-item" data-index="${index}" ${copy ? 'tabindex="-1" aria-hidden="true"' : ''}>
+      <img src="${item.thumbnail}" alt="" loading="lazy" decoding="async" draggable="false">
       <span class="gallery-item-caption">
         <span>${item.tag}</span>
         <strong>${item.name}</strong>
       </span>
     </button>
-  `).join('');
-
-  document.querySelectorAll('.gallery-item').forEach(el => {
-    el.addEventListener('click', () => openLightbox(parseInt(el.dataset.index)));
-  });
+  `;
 }
 
 function updateGallery() {
@@ -59,14 +66,68 @@ function updateGallery() {
   portfolioData.forEach((item, index) => {
     if ((activeFilter !== 'all' && item.category !== activeFilter) || seen.has(item.image)) return;
     seen.add(item.image);
-    if (activeFilter !== 'all' || expanded || visibleIndices.length < 3) visibleIndices.push(index);
+    visibleIndices.push(index);
   });
 
-  const shown = new Set(visibleIndices);
-  [...grid.children].forEach((card, index) => card.classList.toggle('hidden', !shown.has(index)));
-  showAllWorks.hidden = activeFilter !== 'all' || expanded;
+  const carousel = !expanded;
+  const shouldLoop = carousel && !reducedMotion.matches && visibleIndices.length > 3;
+  const cards = visibleIndices.map(index => renderCard(index)).join('');
+  const copies = shouldLoop ? visibleIndices.map(index => renderCard(index, true)).join('') : '';
+  grid.classList.toggle('is-carousel', carousel);
+  grid.innerHTML = cards + copies;
+  grid.scrollLeft = 0;
+  fractionalScroll = 0;
+  showAllWorks.hidden = expanded;
   showAllWorks.setAttribute('aria-expanded', String(expanded));
+  toggleGalleryMotion.hidden = !shouldLoop;
 }
+
+function scrollGallery(time) {
+  requestAnimationFrame(scrollGallery);
+  const elapsed = Math.min(time - (previousFrame ?? time), 50);
+  previousFrame = time;
+
+  if (!galleryVisible || toggleGalleryMotion.hidden || scrollPaused || touchingGallery ||
+      time < resumeAfter || (canHover.matches && grid.matches(':hover')) ||
+      grid.querySelector(':focus-visible') || lightbox.classList.contains('open')) return;
+
+  const firstCopy = grid.children[visibleIndices.length];
+  const loopWidth = firstCopy.offsetLeft - grid.firstElementChild.offsetLeft;
+  if (loopWidth <= 0) return;
+
+  fractionalScroll += elapsed * 0.045;
+  const pixels = Math.floor(fractionalScroll);
+  if (pixels === 0) return;
+  fractionalScroll -= pixels;
+  grid.scrollLeft = (grid.scrollLeft + pixels) % loopWidth;
+}
+
+function waitForSwipe() {
+  if (!touchingGallery) return;
+  touchingGallery = false;
+  resumeAfter = performance.now() + 2200;
+}
+
+grid.addEventListener('pointerdown', event => {
+  if (event.pointerType !== 'mouse') touchingGallery = true;
+});
+window.addEventListener('pointerup', waitForSwipe);
+window.addEventListener('pointercancel', waitForSwipe);
+
+const galleryObserver = new IntersectionObserver(([entry]) => {
+  galleryVisible = entry.isIntersecting;
+});
+galleryObserver.observe(grid);
+
+toggleGalleryMotion.addEventListener('click', () => {
+  scrollPaused = !scrollPaused;
+  toggleGalleryMotion.textContent = scrollPaused ? 'Resume scroll' : 'Pause scroll';
+});
+
+grid.addEventListener('click', event => {
+  const card = event.target.closest('.gallery-item');
+  if (card) openLightbox(Number(card.dataset.index), card);
+});
 
 function showAtPos(pos) {
   currentPos = pos;
@@ -77,11 +138,15 @@ function showAtPos(pos) {
   lightboxName.textContent = item.name;
 }
 
-function openLightbox(index) {
-  currentPos = visibleIndices.indexOf(index);
-  if (currentPos === -1) currentPos = 0;
-  showAtPos(currentPos);
-  previousFocus = document.activeElement;
+function openLightbox(index, card) {
+  const position = visibleIndices.indexOf(index);
+  if (position === -1) return;
+  showAtPos(position);
+  if (card.getAttribute('aria-hidden') === 'true') {
+    const firstCopy = grid.children[visibleIndices.length];
+    grid.scrollLeft -= firstCopy.offsetLeft - grid.firstElementChild.offsetLeft;
+  }
+  previousFocus = grid.children[position];
   lightbox.classList.add('open');
   lightboxClose.focus();
 }
@@ -114,22 +179,27 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') prevImage();
 });
 
-filterBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    activeFilter = btn.dataset.filter;
-    filterBtns.forEach(filter => {
-      filter.classList.toggle('active', filter === btn);
-      filter.setAttribute('aria-pressed', String(filter === btn));
-    });
-    updateGallery();
+function selectFilter(category) {
+  activeFilter = category;
+  filterBtns.forEach(filter => {
+    const selected = filter.dataset.filter === category;
+    filter.classList.toggle('active', selected);
+    filter.setAttribute('aria-pressed', String(selected));
   });
+  updateGallery();
+}
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => selectFilter(btn.dataset.filter));
 });
 
 showAllWorks.addEventListener('click', () => {
   expanded = true;
-  updateGallery();
-  grid.children[visibleIndices[3]]?.focus();
+  selectFilter('all');
+  grid.firstElementChild?.focus();
 });
 
-renderGrid();
+reducedMotion.addEventListener('change', updateGallery);
+
 updateGallery();
+requestAnimationFrame(scrollGallery);
