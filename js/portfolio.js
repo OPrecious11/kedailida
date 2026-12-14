@@ -1,24 +1,24 @@
 const portfolioData = [
-  { name: "Jyamelah and Jha'kendr", tag: "Keyframes & Storyboards", category: "keyframe", image: "assets/optimized/new-keyframe2-detail.webp", thumbnail: "assets/optimized/portfolio-psd-gallery-keyframe.webp" },
-  { name: "Dailida", tag: "Character Design", category: "character", image: "assets/optimized/characterdesign-06-dailida-detail.webp", thumbnail: "assets/optimized/portfolio-psd-gallery-character.webp" },
-  { name: "Jyamelah", tag: "Promotional Art", category: "promotional", image: "assets/optimized/jyamelah-pin-up-detail.webp", thumbnail: "assets/optimized/portfolio-psd-gallery-promo.webp" },
-  { name: "Abel", tag: "Keyframe & Storyboard", category: "keyframe", image: "assets/optimized/abel-illustration-detail.webp", thumbnail: "assets/optimized/abel-illustration-thumb.webp" },
-  { name: "M_ralda", tag: "Keyframe & Storyboard", category: "keyframe", image: "assets/optimized/m-ralda-illustration-detail.webp", thumbnail: "assets/optimized/m-ralda-illustration-thumb.webp" },
-  { name: "M_ralda", tag: "Keyframe & Storyboard", category: "keyframe", image: "assets/optimized/new-keyframe-detail.webp", thumbnail: "assets/optimized/new-keyframe-thumb.webp" },
-  { name: "Jyamelah and Jha'kendr", tag: "Promotional", category: "promotional", image: "assets/optimized/new-keyframe2-detail.webp", thumbnail: "assets/optimized/new-keyframe2-thumb.webp" },
-  { name: "M_ralda", tag: "Promotional", category: "promotional", image: "assets/optimized/new-keyframe-detail.webp", thumbnail: "assets/optimized/new-keyframe-thumb.webp" },
-  { name: "Abel", tag: "Character Design", category: "character", image: "assets/optimized/abel-detailed-detail.webp", thumbnail: "assets/optimized/abel-detailed-thumb.webp" },
-  { name: "J'yamelah", tag: "Character Design", category: "character", image: "assets/optimized/j-yamelah-detailed-detail.webp", thumbnail: "assets/optimized/j-yamelah-detailed-thumb.webp" },
-  { name: "Devil Hunter", tag: "Character Design", category: "character", image: "assets/optimized/characterdesign-02-detail.webp", thumbnail: "assets/optimized/characterdesign-02-thumb.webp" },
-  { name: "Devil Hunter", tag: "Character Design", category: "character", image: "assets/optimized/characterdesign-03-detail.webp", thumbnail: "assets/optimized/characterdesign-03-thumb.webp" },
-  { name: "Abel", tag: "Character Design", category: "character", image: "assets/optimized/abel2-0-detail.webp", thumbnail: "assets/optimized/abel2-0-thumb.webp" },
-  { name: "M_ralda", tag: "Character Design", category: "character", image: "assets/optimized/characterdesign-08-detail.webp", thumbnail: "assets/optimized/characterdesign-08-thumb.webp" },
-  { name: "M_ralda", tag: "Character Design", category: "character", image: "assets/optimized/characterdesign-07-detail.webp", thumbnail: "assets/optimized/characterdesign-07-thumb.webp" },
-  { name: "Councilman", tag: "Keyframe & Storyboard", category: "keyframe", image: "assets/optimized/character-councilman-detail.webp", thumbnail: "assets/optimized/character-councilman-thumb.webp" },
-  { name: "Angel", tag: "Keyframe & Storyboard", category: "keyframe", image: "assets/optimized/angel-ascension-copy-detail.webp", thumbnail: "assets/optimized/angel-ascension-copy-thumb.webp" },
-  { name: "Goddess", tag: "Character Design", category: "character", image: "assets/optimized/newcharacter-detail.webp", thumbnail: "assets/optimized/newcharacter-thumb.webp" },
-  { name: "Goddess", tag: "Keyframe & Storyboard", category: "keyframe", image: "assets/optimized/water-goddess-exclusive-detail.webp", thumbnail: "assets/optimized/water-goddess-exclusive-thumb.webp" },
-  { name: "Mercenary", tag: "Keyframe & Storyboard", category: "keyframe", image: "assets/optimized/painting-study-25-06-23-copy-detail.webp", thumbnail: "assets/optimized/painting-study-25-06-23-copy-thumb.webp" },
+  { name: "Jyamelah and Jha'kendr", tag: "Keyframes & Storyboards", category: "keyframe", image: "assets/optimized/new-keyframe2-detail.webp", thumbnail: "assets/optimized/portfolio-psd-gallery-keyframe.webp", thumbnailWidth: 700, largeThumbnail: "assets/optimized/portfolio-psd-gallery-keyframe-large.webp", largeThumbnailWidth: 1600 },
+  { name: "Dailida", tag: "Character Design", category: "character", image: "assets/optimized/characterdesign-06-dailida-detail.webp", thumbnail: "assets/optimized/portfolio-psd-gallery-character.webp", thumbnailWidth: 700, largeThumbnail: "assets/optimized/portfolio-psd-gallery-character-large.webp", largeThumbnailWidth: 1600 },
+  { name: "Jyamelah", tag: "Promotional Art", category: "promotional", image: "assets/optimized/jyamelah-pin-up-detail.webp", thumbnail: "assets/optimized/portfolio-psd-gallery-promo.webp", thumbnailWidth: 700, largeThumbnail: "assets/optimized/portfolio-psd-gallery-promo-large.webp", largeThumbnailWidth: 1600 },
+  { name: "Abel", tag: "Keyframe & Storyboard", category: "keyframe", image: "assets/optimized/abel-illustration-detail.webp", thumbnail: "assets/optimized/abel-illustration-thumb.webp", thumbnailWidth: 1200, largeThumbnail: "assets/optimized/abel-illustration-detail.webp", largeThumbnailWidth: 3200 },
+  { name: "M_ralda", tag: "Keyframe & Storyboard", category: "keyframe", image: "assets/optimized/m-ralda-illustration-detail.webp", thumbnail: "assets/optimized/m-ralda-illustration-thumb.webp", thumbnailWidth: 897, largeThumbnail: "assets/optimized/m-ralda-illustration-detail.webp", largeThumbnailWidth: 1876 },
+  { name: "M_ralda", tag: "Keyframe & Storyboard", category: "keyframe", image: "assets/optimized/new-keyframe-detail.webp", thumbnail: "assets/optimized/new-keyframe-thumb.webp", thumbnailWidth: 1200, largeThumbnail: "assets/optimized/new-keyframe-detail.webp", largeThumbnailWidth: 3150 },
+  { name: "Jyamelah and Jha'kendr", tag: "Promotional", category: "promotional", image: "assets/optimized/new-keyframe2-detail.webp", thumbnail: "assets/optimized/new-keyframe2-thumb.webp", thumbnailWidth: 1200, largeThumbnail: "assets/optimized/new-keyframe2-detail.webp", largeThumbnailWidth: 3200 },
+  { name: "M_ralda", tag: "Promotional", category: "promotional", image: "assets/optimized/new-keyframe-detail.webp", thumbnail: "assets/optimized/new-keyframe-thumb.webp", thumbnailWidth: 1200, largeThumbnail: "assets/optimized/new-keyframe-detail.webp", largeThumbnailWidth: 3150 },
+  { name: "Abel", tag: "Character Design", category: "character", image: "assets/optimized/abel-detailed-detail.webp", thumbnail: "assets/optimized/abel-detailed-thumb.webp", thumbnailWidth: 1200, largeThumbnail: "assets/optimized/abel-detailed-detail.webp", largeThumbnailWidth: 3200 },
+  { name: "J'yamelah", tag: "Character Design", category: "character", image: "assets/optimized/j-yamelah-detailed-detail.webp", thumbnail: "assets/optimized/j-yamelah-detailed-thumb.webp", thumbnailWidth: 1200, largeThumbnail: "assets/optimized/j-yamelah-detailed-detail.webp", largeThumbnailWidth: 3200 },
+  { name: "Devil Hunter", tag: "Character Design", category: "character", image: "assets/optimized/characterdesign-02-detail.webp", thumbnail: "assets/optimized/characterdesign-02-thumb.webp", thumbnailWidth: 947, largeThumbnail: "assets/optimized/characterdesign-02-detail.webp", largeThumbnailWidth: 2254 },
+  { name: "Devil Hunter", tag: "Character Design", category: "character", image: "assets/optimized/characterdesign-03-detail.webp", thumbnail: "assets/optimized/characterdesign-03-thumb.webp", thumbnailWidth: 947, largeThumbnail: "assets/optimized/characterdesign-03-detail.webp", largeThumbnailWidth: 2254 },
+  { name: "Abel", tag: "Character Design", category: "character", image: "assets/optimized/abel2-0-detail.webp", thumbnail: "assets/optimized/abel2-0-thumb.webp", thumbnailWidth: 1104, largeThumbnail: "assets/optimized/abel2-0-detail.webp", largeThumbnailWidth: 2944 },
+  { name: "M_ralda", tag: "Character Design", category: "character", image: "assets/optimized/characterdesign-08-detail.webp", thumbnail: "assets/optimized/characterdesign-08-thumb.webp", thumbnailWidth: 1200, largeThumbnail: "assets/optimized/characterdesign-08-detail.webp", largeThumbnailWidth: 3200 },
+  { name: "M_ralda", tag: "Character Design", category: "character", image: "assets/optimized/characterdesign-07-detail.webp", thumbnail: "assets/optimized/characterdesign-07-thumb.webp", thumbnailWidth: 1200, largeThumbnail: "assets/optimized/characterdesign-07-detail.webp", largeThumbnailWidth: 3200 },
+  { name: "Councilman", tag: "Keyframe & Storyboard", category: "keyframe", image: "assets/optimized/character-councilman-detail.webp", thumbnail: "assets/optimized/character-councilman-thumb.webp", thumbnailWidth: 1200, largeThumbnail: "assets/optimized/character-councilman-detail.webp", largeThumbnailWidth: 3200 },
+  { name: "Angel", tag: "Keyframe & Storyboard", category: "keyframe", image: "assets/optimized/angel-ascension-copy-detail.webp", thumbnail: "assets/optimized/angel-ascension-copy-thumb.webp", thumbnailWidth: 687, largeThumbnail: "assets/optimized/angel-ascension-copy-detail.webp", largeThumbnailWidth: 1832 },
+  { name: "Goddess", tag: "Character Design", category: "character", image: "assets/optimized/newcharacter-detail.webp", thumbnail: "assets/optimized/newcharacter-thumb.webp", thumbnailWidth: 680, largeThumbnail: "assets/optimized/newcharacter-detail.webp", largeThumbnailWidth: 1812 },
+  { name: "Goddess", tag: "Keyframe & Storyboard", category: "keyframe", image: "assets/optimized/water-goddess-exclusive-detail.webp", thumbnail: "assets/optimized/water-goddess-exclusive-thumb.webp", thumbnailWidth: 664, largeThumbnail: "assets/optimized/water-goddess-exclusive-detail.webp", largeThumbnailWidth: 1772 },
+  { name: "Mercenary", tag: "Keyframe & Storyboard", category: "keyframe", image: "assets/optimized/painting-study-25-06-23-copy-detail.webp", thumbnail: "assets/optimized/painting-study-25-06-23-copy-thumb.webp", thumbnailWidth: 1200, largeThumbnail: "assets/optimized/painting-study-25-06-23-copy-detail.webp", largeThumbnailWidth: 3200 },
 ];
 
 const grid = document.getElementById('galleryGrid');
@@ -51,7 +51,10 @@ function renderCard(index, copy = false) {
   const item = portfolioData[index];
   return `
     <button type="button" class="gallery-item" data-index="${index}" ${copy ? 'tabindex="-1" aria-hidden="true"' : ''}>
-      <img src="${item.thumbnail}" alt="" loading="lazy" decoding="async" draggable="false">
+      <img src="${item.thumbnail}"
+        srcset="${item.thumbnail} ${item.thumbnailWidth}w, ${item.largeThumbnail} ${item.largeThumbnailWidth}w"
+        sizes="auto, (max-width: 600px) 90vw, 30vw"
+        alt="" loading="lazy" decoding="async" draggable="false">
       <span class="gallery-item-caption">
         <span>${item.tag}</span>
         <strong>${item.name}</strong>
