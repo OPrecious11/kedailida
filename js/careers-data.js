@@ -5,7 +5,7 @@ const openings = [
       type: "Freelance",
       location: "Remote",
       commitment: "Project-based",
-      description: "We're looking for a character concept artist who can bring original personalities to life — from early exploration sketches through to fully rendered character sheets. You'll work closely with our creative director to develop characters for games, book covers, and original IP.",
+      description: "We're looking for a character concept artist who can bring original personalities to life, from early exploration sketches through to fully rendered character sheets. You'll work closely with our creative director to develop characters for games, book covers, and original IP.",
       requirements: [
         "Strong grasp of anatomy, silhouette, and personality-driven design",
         "Experience delivering full character turnarounds",
@@ -15,11 +15,11 @@ const openings = [
     },
     {
       slug: "illustrator-book-covers",
-      title: "Illustrator — Book Covers",
+      title: "Book Cover Illustrator",
       type: "Contract",
       location: "Remote",
       commitment: "Part-time",
-      description: "We're seeking an illustrator with a strong eye for composition and mood to join us on book cover projects — translating a story's tone into a single striking image that sells the world within.",
+      description: "We're seeking an illustrator with a strong eye for composition and mood to join us on book cover projects. You'll translate a story's tone into a single striking image that sells the world within.",
       requirements: [
         "Portfolio featuring cover illustration or key art",
         "Strong understanding of lighting, color, and composition",

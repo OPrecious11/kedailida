@@ -18,14 +18,14 @@ document.addEventListener('DOMContentLoaded', () => {
         });
   
         if (response.ok) {
-          statusEl.textContent = "You're subscribed — thanks for joining!";
+          statusEl.textContent = "You're subscribed. Thanks for joining!";
           statusEl.className = 'newsletter-status success';
           form.reset();
         } else {
           throw new Error('Failed');
         }
       } catch (err) {
-        statusEl.textContent = 'Something went wrong — please try again.';
+        statusEl.textContent = 'Something went wrong. Please try again.';
         statusEl.className = 'newsletter-status error';
       } finally {
         btn.disabled = false;

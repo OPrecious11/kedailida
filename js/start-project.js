@@ -78,7 +78,7 @@ form.addEventListener('submit', async (e) => {
     });
 
     if (response.ok) {
-      statusEl.textContent = "Thanks — your inquiry has been sent. We'll be in touch soon.";
+      statusEl.textContent = "Thanks for sending your inquiry. We'll be in touch soon.";
       statusEl.classList.add('success');
       form.reset();
       selectDiscipline(initialDiscipline, initialPackage);
@@ -86,7 +86,7 @@ form.addEventListener('submit', async (e) => {
       throw new Error('Submission failed');
     }
   } catch (err) {
-    statusEl.textContent = "Something went wrong — please try again or email us directly.";
+    statusEl.textContent = "Something went wrong. Please try again or email us directly.";
     statusEl.classList.add('is-error');
   } finally {
     submitBtn.disabled = false;

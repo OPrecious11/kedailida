@@ -17,14 +17,14 @@ form.addEventListener('submit', async (e) => {
     });
 
     if (response.ok) {
-      statusEl.textContent = "Thanks for reaching out — we'll get back to you soon.";
+      statusEl.textContent = "Thanks for reaching out. We'll get back to you soon.";
       statusEl.classList.add('success');
       form.reset();
     } else {
       throw new Error('Submission failed');
     }
   } catch (err) {
-    statusEl.textContent = "Something went wrong — please try again or email us directly.";
+    statusEl.textContent = "Something went wrong. Please try again or email us directly.";
     statusEl.classList.add('error');
   } finally {
     submitBtn.disabled = false;

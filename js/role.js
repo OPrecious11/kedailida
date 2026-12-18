@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
        Basic information
        -------------------------------------------- */
   
-    document.title = `${role.title} — Kedailida`;
+    document.title = `${role.title} | Kedailida`;
   
     document.getElementById("roleNumber").textContent =
       `${role.number} / CAREERS`;
