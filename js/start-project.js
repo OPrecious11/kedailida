@@ -14,69 +14,61 @@ const disciplineLabels = {
   comic: "Comic Books"
 };
 
-const cards = document.querySelectorAll('.discipline-card');
+const briefDirections = {
+  character: ["Character Design", "Tell us who the characters are, how many you need, and the world they inhabit."],
+  keyframe: ["Keyframes & Storyboards", "Describe the sequence, its key moments, and how many frames or panels you need."],
+  promotional: ["Promotional Art", "Tell us what you’re promoting, where the artwork will appear, and what formats you need."],
+  bookcover: ["Book Cover", "Share the genre, a short synopsis, and any cover dimensions or publishing requirements."],
+  comic: ["Comic Books", "Tell us the page count, which production stages you need, and whether the script is ready."]
+};
+
+const choices = [...document.querySelectorAll('#projectServices input')];
 const disciplineInput = document.getElementById('disciplineInput');
 const packageSelect = document.getElementById('package');
+const briefHeading = document.getElementById('briefHeading');
+const briefHint = document.getElementById('briefHint');
 
-function populatePackages(discipline) {
-  packageSelect.innerHTML = '';
-  packagesByDiscipline[discipline].forEach(pkg => {
-    const opt = document.createElement('option');
-    opt.value = pkg;
-    opt.textContent = pkg;
-    packageSelect.appendChild(opt);
-  });
+function selectDiscipline(requestedDiscipline, requestedPackage) {
+  const choice = choices.find(option => option.value === requestedDiscipline) ?? choices[0];
+  const discipline = choice.value;
+  const packages = packagesByDiscipline[discipline];
+  const [heading, hint] = briefDirections[discipline];
+
+  choice.checked = true;
+  disciplineInput.value = disciplineLabels[discipline];
+  briefHeading.textContent = `${heading} Brief`;
+  briefHint.textContent = hint;
+  packageSelect.replaceChildren(...packages.map(name => new Option(name, name)));
+  if (packages.includes(requestedPackage)) packageSelect.value = requestedPackage;
 }
 
-cards.forEach(card => {
-  card.addEventListener('click', () => {
-    cards.forEach(c => c.classList.remove('active'));
-    card.classList.add('active');
-    const discipline = card.dataset.discipline;
-    disciplineInput.value = disciplineLabels[discipline];
-    populatePackages(discipline);
-  });
+choices.forEach(choice => {
+  choice.addEventListener('change', () => selectDiscipline(choice.value));
 });
 
-populatePackages('character');
-
-function applyUrlParams() {
-  const params = new URLSearchParams(window.location.search);
-  const disciplineParam = params.get('discipline');
-  const packageParam = params.get('package');
-
-  if (disciplineParam && packagesByDiscipline[disciplineParam]) {
-    const card = document.querySelector(`.discipline-card[data-discipline="${disciplineParam}"]`);
-    if (card) {
-      cards.forEach(c => c.classList.remove('active'));
-      card.classList.add('active');
-      disciplineInput.value = disciplineLabels[disciplineParam];
-      populatePackages(disciplineParam);
-
-      if (packageParam) {
-        const decoded = decodeURIComponent(packageParam);
-        const matchExists = [...packageSelect.options].some(o => o.value === decoded);
-        if (matchExists) {
-          packageSelect.value = decoded;
-        }
-      }
-    }
-  }
-}
-
-applyUrlParams();
+const projectParams = new URLSearchParams(window.location.search);
+const initialDiscipline = projectParams.get('discipline');
+const initialPackage = projectParams.get('package');
+selectDiscipline(initialDiscipline, initialPackage);
 
 // Form submission via Formspree (AJAX, no page reload)
 const form = document.getElementById('contactForm');
 const submitBtn = document.getElementById('submitBtn');
 const statusEl = document.getElementById('formStatus');
+const attachment = document.getElementById('attachment');
+
+attachment.addEventListener('change', () => {
+  const tooLarge = attachment.files[0]?.size > 10 * 1024 * 1024;
+  attachment.setCustomValidity(tooLarge ? 'Choose a document no larger than 10 MB.' : '');
+  if (tooLarge) attachment.reportValidity();
+});
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   submitBtn.disabled = true;
   submitBtn.textContent = 'Sending...';
   statusEl.textContent = '';
-  statusEl.className = 'form-status';
+  statusEl.className = 'project-status';
 
   try {
     const response = await fetch(form.action, {
@@ -89,18 +81,15 @@ form.addEventListener('submit', async (e) => {
       statusEl.textContent = "Thanks — your inquiry has been sent. We'll be in touch soon.";
       statusEl.classList.add('success');
       form.reset();
-      populatePackages('character');
-      cards.forEach(c => c.classList.remove('active'));
-      cards[0].classList.add('active');
-      disciplineInput.value = disciplineLabels.character;
+      selectDiscipline(initialDiscipline, initialPackage);
     } else {
       throw new Error('Submission failed');
     }
   } catch (err) {
     statusEl.textContent = "Something went wrong — please try again or email us directly.";
-    statusEl.classList.add('error');
+    statusEl.classList.add('is-error');
   } finally {
     submitBtn.disabled = false;
-    submitBtn.textContent = 'Submit Inquiry';
+    submitBtn.textContent = 'Send project brief';
   }
 });

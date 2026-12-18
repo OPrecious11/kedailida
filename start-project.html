@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="https://use.typekit.net/fck6gob.css">
 
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/start-project.css">
 </head>
 <body>
   <script src="js/loader.js"></script>
@@ -38,97 +39,103 @@
   </header>
 
   <div class="page-scroll">
-    <section class="contact-hero">
-      <span class="eyebrow">Get In Touch</span>
-      <h1>Start a Project</h1>
-      <p class="contact-sub">We partner with visionary studios to craft definitive concept art. Tell us about your world, and let's begin the collaboration.</p>
-
-      <div class="discipline-label">Select Discipline</div>
-      <div class="discipline-cards" id="disciplineCards">
-        <div class="discipline-card active" data-discipline="character">
-          <img src="assets/optimized/characterdesign-03-card.webp" alt="Character Design" decoding="async">
-          <div class="cap">Character Design</div>
+    <main class="project-start">
+      <section aria-labelledby="project-title">
+        <div class="project-intro">
+          <h1 id="project-title">What are you making?</h1>
+          <p>Choose the kind of work you need and tell us about your project.</p>
         </div>
-        <div class="discipline-card" data-discipline="keyframe">
-          <img src="assets/optimized/painting-study-25-06-23-copy-card.webp" alt="Keyframe & Storyboard" decoding="async">
-          <div class="cap">Keyframe &amp; Storyboard</div>
-        </div>
-        <div class="discipline-card" data-discipline="promotional">
-          <img src="assets/optimized/abel-illustration-card.webp" alt="Promotional" decoding="async">
-          <div class="cap">Promotional</div>
-        </div>
-        <div class="discipline-card" data-discipline="bookcover">
-          <img src="assets/optimized/water-goddess-exclusive-card.webp" alt="Book Cover" decoding="async">
-          <div class="cap">Book Cover</div>
-        </div>
-        <div class="discipline-card" data-discipline="comic">
-          <img src="assets/optimized/painting-study-25-06-23-copy-card.webp" alt="Comic Books" decoding="async">
-          <div class="cap">Comic Books</div>
-        </div>
-      </div>
-
-      <form class="contact-form-glass" id="contactForm" action="https://formspree.io/f/xeaqqepd" method="POST" enctype="multipart/form-data">
-        <input type="hidden" name="discipline" id="disciplineInput" value="Character Design">
-
-        <div class="form-row">
-          <div class="field">
-            <label for="package">Package</label>
-            <select name="package" id="package" required></select>
+        <fieldset class="project-services">
+          <legend class="project-sr-only">Choose a service</legend>
+          <div class="project-tiles" id="projectServices">
+            <label class="project-tile project-tile--character">
+              <input type="radio" name="project-service" value="character" checked>
+              <img src="assets/optimized/characterdesign-03-card.webp"
+                srcset="assets/optimized/characterdesign-03-card.webp 1136w, assets/optimized/characterdesign-03-detail.webp 2254w"
+                sizes="(min-width: 1000px) 20vw, 50vw" alt="" decoding="async">
+              <span>Character Design</span>
+            </label>
+            <label class="project-tile project-tile--keyframe">
+              <input type="radio" name="project-service" value="keyframe">
+              <img src="assets/optimized/painting-study-25-06-23-copy-card.webp"
+                srcset="assets/optimized/painting-study-25-06-23-copy-card.webp 1440w, assets/optimized/painting-study-25-06-23-copy-detail.webp 3200w"
+                sizes="(min-width: 1000px) 20vw, 50vw" alt="" decoding="async">
+              <span>Keyframes &amp; Storyboards</span>
+            </label>
+            <label class="project-tile project-tile--promotional">
+              <input type="radio" name="project-service" value="promotional">
+              <img src="assets/optimized/jyamelah-pin-up-thumb.webp"
+                srcset="assets/optimized/jyamelah-pin-up-thumb.webp 706w, assets/optimized/jyamelah-pin-up-detail.webp 1881w"
+                sizes="(min-width: 1000px) 20vw, 50vw" alt="" decoding="async">
+              <span>Promotional Art</span>
+            </label>
+            <label class="project-tile project-tile--bookcover">
+              <input type="radio" name="project-service" value="bookcover">
+              <img src="assets/optimized/water-goddess-exclusive-thumb.webp"
+                srcset="assets/optimized/water-goddess-exclusive-thumb.webp 664w, assets/optimized/water-goddess-exclusive-display.webp 1417w"
+                sizes="(min-width: 1000px) 20vw, 50vw" alt="" decoding="async">
+              <span>Book Covers</span>
+            </label>
+            <label class="project-tile project-tile--comic">
+              <input type="radio" name="project-service" value="comic">
+              <img src="assets/optimized/comic-book-artist-card.webp"
+                srcset="assets/optimized/comic-book-artist-card.webp 1440w, assets/optimized/comic-book-artist-display.webp 2560w"
+                sizes="(min-width: 1000px) 20vw, 50vw" alt="" decoding="async">
+              <span>Comic Books</span>
+            </label>
           </div>
-          <div class="field">
-            <label for="company">Studio / Company</label>
-            <input type="text" name="company" id="company" placeholder="Your organization">
-          </div>
-        </div>
+        </fieldset>
+      </section>
 
-        <div class="form-row">
-          <div class="field">
-            <label for="projectName">Project Name</label>
-            <input type="text" name="projectName" id="projectName" placeholder="Codename or working title" required>
-          </div>
-          <div class="field">
-            <label for="timeline">Estimated Timeline</label>
-            <select name="timeline" id="timeline" required>
-              <option value="">Select duration</option>
-              <option value="Under 1 week">Under 1 week</option>
-              <option value="1–2 weeks">1–2 weeks</option>
-              <option value="2–4 weeks">2–4 weeks</option>
-              <option value="1–2 months">1–2 months</option>
-              <option value="Flexible">Flexible</option>
-            </select>
-          </div>
-        </div>
+      <section class="project-brief" aria-labelledby="briefHeading">
+        <h2 id="briefHeading" aria-live="polite">Character Design Brief</h2>
+        <p id="briefHint">Tell us who the characters are, how many you need, and the world they inhabit.</p>
 
-        <div class="form-row">
-          <div class="field field-full">
-            <label for="brief">Project Brief</label>
-            <textarea name="brief" id="brief" placeholder="Provide a high-level overview of the world, art style, and specific deliverables required." required></textarea>
-          </div>
-        </div>
-
-        <div class="form-row">
-            <div class="field field-full">
-              <label for="attachment">Attach Brief Document <span class="optional-tag">(optional)</span></label>
-              <div class="file-upload">
-                <input type="file" name="attachment" id="attachment" accept=".pdf,.doc,.docx">
-                <label for="attachment" class="file-upload-btn">Choose File</label>
-                <span class="file-upload-name" id="fileUploadName">No file selected</span>
-              </div>
-              <p class="file-hint">PDF, DOC, or DOCX — max 10MB. Use this if your brief is easier to attach than type.</p>
+        <form id="contactForm" action="https://formspree.io/f/xeaqqepd" method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="discipline" id="disciplineInput" value="Character Design">
+          <div class="project-fields">
+            <div class="project-field">
+              <label for="package">Package</label>
+              <select name="package" id="package" required></select>
+            </div>
+            <div class="project-field">
+              <label for="projectName">Project name</label>
+              <input type="text" name="projectName" id="projectName" placeholder="Working title" required>
+            </div>
+            <div class="project-field">
+              <label for="company">Studio or company <span>(optional)</span></label>
+              <input type="text" name="company" id="company" autocomplete="organization">
+            </div>
+            <div class="project-field">
+              <label for="timeline">Estimated timeline</label>
+              <select name="timeline" id="timeline" required>
+                <option value="">Select duration</option>
+                <option value="Under 1 week">Under 1 week</option>
+                <option value="1–2 weeks">1–2 weeks</option>
+                <option value="2–4 weeks">2–4 weeks</option>
+                <option value="1–2 months">1–2 months</option>
+                <option value="Flexible">Flexible</option>
+              </select>
+            </div>
+            <div class="project-field project-field--full">
+              <label for="brief">Project brief</label>
+              <textarea name="brief" id="brief" rows="5" aria-describedby="briefHint" required></textarea>
+            </div>
+            <div class="project-field">
+              <label for="attachment">Attach a brief <span>(optional)</span></label>
+              <input type="file" name="attachment" id="attachment" accept=".pdf,.doc,.docx" aria-describedby="attachmentHint">
+              <small id="attachmentHint">PDF, DOC, or DOCX up to 10 MB.</small>
+            </div>
+            <div class="project-field">
+              <label for="email">Your email</label>
+              <input type="email" name="email" id="email" autocomplete="email" placeholder="you@studio.com" required>
             </div>
           </div>
-
-        <div class="form-row">
-          <div class="field">
-            <label for="email">Your Email</label>
-            <input type="email" name="email" id="email" placeholder="you@studio.com" required>
-          </div>
-        </div>
-
-        <button type="submit" class="submit-btn" id="submitBtn">Submit Inquiry</button>
-        <p class="form-status" id="formStatus"></p>
-      </form>
-    </section>
+          <button type="submit" class="project-submit" id="submitBtn">Send project brief</button>
+          <p class="project-status" id="formStatus" role="status"></p>
+        </form>
+      </section>
+    </main>
 
     <footer class="site-footer-dark">
       <div class="container footer-dark-top">
